@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Malak Sukkar — Developer Portfolio</title>
+<meta name="description" content="Malak Sukkar's interactive developer portfolio">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body class="dark" data-portrait="circle">
+<svg class="logo-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<filter id="extractLogo" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1600" color-interpolation-filters="sRGB">
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2551 -0.8582 -0.0866 0 1.1"/>
+<feComponentTransfer result="ink"><feFuncA type="linear" slope="10" intercept="-1"/></feComponentTransfer>
+<feFlood flood-color="#6245d9" result="purple"/><feComposite in="purple" in2="ink" operator="in"/>
+</filter>
+<symbol id="signatureLogo" viewBox="360 460 820 570"><image href="logo-source.png" x="0" y="0" width="1600" height="1600" filter="url(#extractLogo)"/></symbol>
+<symbol id="minimalLogo" viewBox="0 0 80 54"><g fill="currentColor" font-family="Georgia,Times New Roman,serif" font-style="italic"><text x="0" y="43" font-size="49">M</text><text x="39" y="45" font-size="48">S</text></g></symbol>
+</defs></svg>
+<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Malak Sukkar, home"><span class="brand-mark"><svg viewBox="0 0 820 570" aria-hidden="true"><use href="#signatureLogo" width="820" height="570"/></svg></span></a>
+<nav class="navlinks" id="nav"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+<div class="navtools"><button class="iconbtn" id="theme" aria-label="Switch to light mode" title="Switch to light mode">☀</button><button class="iconbtn menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileDrawer">☰</button></div></div></header>
+<dialog class="mobile-drawer" id="mobileDrawer" aria-labelledby="drawerTitle">
+<div class="drawer-head"><h2 id="drawerTitle">Menu</h2><button class="iconbtn" id="closeDrawer" aria-label="Close navigation" autofocus>×</button></div>
+<nav class="drawer-links" aria-label="Mobile navigation"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</dialog>
+<main class="wrap">
+<div id="home" class="hero">
+<div><div class="status"><span class="dot"></span> Open to graduate opportunities</div>
+<h1>Hi, I'm <span class="hero-name">Malak Sukkar.</span></h1><div class="role">Graduate Software Developer</div>
+<p class="lead">I enjoy building thoughtful web experiences, solving problems and learning new technologies. Based in the UK.</p>
+<div class="actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn" href="#contact">Let's talk</a></div><div class="hero-social" aria-label="Social profiles"><a class="social-link" href="https://github.com/malak-sukkar" target="_blank" rel="noopener noreferrer" aria-label="Malak Sukkar on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1.02 1.71 2.62 1.21 3.26.93.1-.72.39-1.21.7-1.49-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.15-3.02-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.69.11 2.97.72.79 1.15 1.79 1.15 3.02 0 4.32-2.62 5.27-5.13 5.55.4.35.76 1.03.76 2.1v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg></a><a class="social-link" href="https://www.linkedin.com/in/malak-sukkar-dev" target="_blank" rel="noopener noreferrer" aria-label="Malak Sukkar on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.67H9.33V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47zM5.31 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.09 20.45H3.53V9h3.56z"/></svg></a></div></div>
+<div class="heroart" id="art"><span class="artlabel">&lt; creative.dev /&gt;</span>
+<svg class="orb" viewBox="0 0 340 340" role="img" aria-label="Abstract purple sculptural sphere">
+<defs>
+<linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d7ff"/><stop offset=".25" stop-color="#bca6ff"/><stop offset=".53" stop-color="#7959ee"/><stop offset=".8" stop-color="#4824a8"/><stop offset="1" stop-color="#231453"/></linearGradient>
+<radialGradient id="sphere" cx=".3" cy=".23" r=".85"><stop stop-color="#dec5ff"/><stop offset=".35" stop-color="#936df1"/><stop offset=".72" stop-color="#5533b8"/><stop offset="1" stop-color="#29165d"/></radialGradient>
+<clipPath id="clip"><circle cx="170" cy="170" r="120"/></clipPath>
+</defs>
+<g class="orbit" fill="none" stroke="#c7b7ff" stroke-width="1.2" opacity=".55"><ellipse cx="170" cy="170" rx="165" ry="59" transform="rotate(-30 170 170)"/><circle cx="30" cy="133" r="4" fill="#e7dcff"/></g>
+<circle cx="170" cy="170" r="120" fill="url(#sphere)"/>
+<g clip-path="url(#clip)" fill="none" stroke="url(#ribbon)" stroke-width="13" stroke-linecap="round">
+<path d="M48 102 Q158 19 291 91 M38 122 Q157 40 301 110 M34 143 Q162 61 307 130 M34 165 Q166 82 310 151 M36 187 Q172 103 310 173 M39 209 Q175 124 309 195 M46 231 Q180 145 304 217 M56 252 Q184 166 296 239 M70 272 Q189 187 284 261 M91 289 Q198 209 267 280 M117 305 Q203 232 243 297"/>
+</g><circle cx="170" cy="170" r="120" fill="none" stroke="#dfc8ff" stroke-opacity=".35"/>
+</svg><div class="portrait-stage"><span class="sparkle one" aria-hidden="true"></span><span class="sparkle two" aria-hidden="true"></span><span class="sparkle four" aria-hidden="true"></span><span class="sparkle six" aria-hidden="true"></span><span class="sparkle right-dot" aria-hidden="true"></span><div class="portrait-float"><div class="portrait-tilt"><div class="portrait-shell"><img src="portrait.webp" alt="Malak Sukkar"></div></div></div></div><span class="artfoot">Portfolio / 01</span></div>
+</div>
+<section id="about"><div class="sectionhead"><div><div class="eyebrow">Introduction</div><h2>About me</h2></div></div>
+<div class="aboutgrid"><div class="panel"><p>I'm Malak, a developer with an MSc in Advanced Computer Science from the University of Sussex. I like turning ideas into usable interfaces and finding practical solutions when things don't work as expected.</p><p class="sub">Through my studies and bootcamp projects, I've worked on front-end development, teamwork and testing user journeys.</p></div>
+<div class="panel facts"><div class="fact"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v7"/></svg></span><div><b>MSc Advanced Computer Science</b><small>University of Sussex</small></div></div><div class="fact"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Hove, UK</b><small>Open to on-site, hybrid and remote roles</small></div></div><div class="fact"><span class="symbol">✦</span><div><b>Currently learning React</b><small>Building my front-end skills</small></div></div></div></div></section>
+<section id="skills"><div class="sectionhead"><div><div class="eyebrow">What I use</div><h2>My skills</h2><p class="sub">Tools and concepts from my academic and project work.</p></div></div>
+<div class="skills skill-cards"><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><h3>Programming Languages</h3><div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span></div></article><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4M3 8h18"/></svg></span><h3>Front-End Development</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">React · Basic</span><span class="tag">Responsive Web Design</span></div></article><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01m4-11h6m-6 11h6"/></svg></span><h3>Back-End Development</h3><div class="tags"><span class="tag">Django</span></div></article><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></span><h3>Databases</h3><div class="tags"><span class="tag">SQL · Academic</span><span class="tag">MySQL · Academic</span><span class="tag">Supabase</span></div></article><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a5 5 0 0 0-6 6l-5 5a2.8 2.8 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-3-3 3-3z"/></svg></span><h3>Tools &amp; Workflow</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Vite</span><span class="tag">Testing</span></div></article><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h11a4 4 0 0 0 0-8h-1a6 6 0 0 0-11-2 5 5 0 0 0 1 10z"/></svg></span><h3>Deployment</h3><div class="tags"><span class="tag">GitHub Pages</span><span class="tag">Render</span></div></article><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></span><h3>3D &amp; Design</h3><div class="tags"><span class="tag">Three.js</span><span class="tag">Blender</span><span class="tag">Figma</span><span class="tag">UI/UX</span></div></article><article class="skill skill-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span><h3>AI-Assisted Development</h3><div class="tags"><span class="tag">Codex</span></div></article></div></section>
+<section id="projects"><div class="sectionhead"><div><div class="eyebrow">Selected work</div><h2>Featured projects</h2><p class="sub">Explore each project for its purpose and my contribution.</p></div></div>
+<div class="filters" aria-label="Filter projects"><button class="filter selected" data-filter="all">All</button><button class="filter" data-filter="web">Web apps</button><button class="filter" data-filter="creative">Creative</button><button class="filter" data-filter="tools">Tools</button></div>
+<div class="projects" id="projectGrid"></div></section>
+<section id="contact"><div class="contact"><div><div style="font-size:13px;letter-spacing:.1em;font-weight:700;color:#dbd1ff">GET IN TOUCH</div><h2>Have an idea? Let's talk.</h2><p>I'd love to hear about a role or a project.</p></div><div class="contact-actions"><button class="btn" id="copyEmail" type="button" aria-label="Copy my email address" title="Copy my email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 7 9-7"/></svg><span>Contact me</span></button><span class="email-copy-status" id="emailCopyStatus" role="status" aria-live="polite"></span></div></div></section>
+<footer class="site-footer">
+<div class="footer-copyright">
+<a class="footer-brand" href="#home" aria-label="Malak Sukkar, back to home"><span class="foot-logo"><svg class="ink-logo" viewBox="0 0 820 570" aria-hidden="true"><use href="#signatureLogo" width="820" height="570"/></svg></span></a>
+<span>© 2026 Malak Sukkar. All rights reserved.</span></div>
+<div class="footer-social">
+<a class="social-link" href="https://www.linkedin.com/in/malak-sukkar-dev" target="_blank" rel="noopener noreferrer" aria-label="Malak Sukkar on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.67H9.33V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47zM5.31 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.09 20.45H3.53V9h3.56z"/></svg></a>
+<a class="social-link" href="https://github.com/malak-sukkar" target="_blank" rel="noopener noreferrer" aria-label="Malak Sukkar on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1.02 1.71 2.62 1.21 3.26.93.1-.72.39-1.21.7-1.49-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.15-3.02-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.69.11 2.97.72.79 1.15 1.79 1.15 3.02 0 4.32-2.62 5.27-5.13 5.55.4.35.76 1.03.76 2.1v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8z"/></svg></a>
+</div></footer>
+</main>
+<dialog id="projectModal"><div class="modalhead"><h2 id="modalTitle"></h2><button class="iconbtn close" aria-label="Close">×</button></div><img class="modal-project-image" id="modalProjectImage" alt="" hidden><p class="modaltext" id="modalDesc"></p><div class="tags" id="modalTags"></div><a class="btn primary demo-link" id="modalDemo" target="_blank" rel="noopener noreferrer" hidden>Live Demo</a></dialog>
+<dialog id="contactModal"><div class="modalhead"><h2>Write a message</h2><button class="iconbtn close" aria-label="Close">×</button></div><p class="modaltext">This is a demo contact form. You can copy your message to share it.</p>
+<form id="contactForm"><label class="field">Your name<input id="sender" required placeholder="Your name"></label><label class="field">Message<textarea id="message" rows="4" required placeholder="Tell me about your idea"></textarea></label><button class="btn primary" style="margin-top:14px" type="submit">Copy message</button><div class="notice" id="notice" role="status"></div></form></dialog>
+
+<script src="script.js"></script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
