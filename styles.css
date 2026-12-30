@@ -212,8 +212,8 @@ body.dark .contact #copyEmail{color:#fff}
 .navtools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .iconbtn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .iconbtn .theme-sun,.iconbtn .theme-moon{display:none!important}
-.iconbtn[data-theme-mode="dark"] .theme-moon{display:block!important}
-.iconbtn[data-theme-mode="light"] .theme-sun{display:block!important}
+.iconbtn[data-theme-mode="dark"] .theme-sun{display:block!important}
+.iconbtn[data-theme-mode="light"] .theme-moon{display:block!important}
 .contact-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
 .contact-info,.contact-form{min-width:0}
 .contact-form{width:100%}
