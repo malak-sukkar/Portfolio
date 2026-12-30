@@ -16,8 +16,8 @@ document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog')
 const themeButton=document.getElementById('theme');
 function updateThemeButton(){
  const dark=document.body.classList.contains('dark');
- themeButton.querySelector('.theme-sun').hidden = !dark;
- themeButton.querySelector('.theme-moon').hidden = dark;
+ themeButton.querySelector('.theme-sun').hidden = dark;
+ themeButton.querySelector('.theme-moon').hidden = !dark;
  themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
  themeButton.title=dark?'Switch to light mode':'Switch to dark mode';
 }
