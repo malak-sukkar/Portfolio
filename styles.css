@@ -104,6 +104,8 @@ body.drawer-open{overflow:hidden}
 .projectbody .project-actions .btn{margin:0}
 .demo-link{margin-top:18px}
 .demo-link[hidden]{display:none!important}
+.project-demo,.demo-link{display:inline-grid;place-items:center;width:42px;height:42px;min-width:42px;padding:0;border-radius:50%}
+.project-demo svg,.demo-link svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 
 #copyEmail svg{fill:none}
