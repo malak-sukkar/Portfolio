@@ -121,6 +121,8 @@ body.drawer-open{overflow:hidden}
 
 .modal-project-image{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:14px;margin:14px 0;background:var(--bg)}
 .modal-project-image[hidden]{display:none}
+.modaltext{white-space:pre-line;line-height:1.65}
+dialog{max-height:85vh;overflow-y:auto}
 
 
 /* Glass-style surface treatment */
