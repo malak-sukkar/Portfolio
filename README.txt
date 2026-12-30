@@ -4,7 +4,7 @@ Project files
 - index.html contains the page structure and content.
 - styles.css contains the styling and responsive layout.
 - script.js contains the interactive features.
-- favicon.png, logo-source.png, portrait.webp, calculator.png, 3D-portfolio.png, skillbridge.png and sukkar.png are image assets used by the portfolio.
+- assets/favicon.png, assets/logo-source.png, assets/portrait.webp, assets/calculator.png, assets/3D-portfolio.png, assets/skillbridge.png and assets/sukkar.png are image assets used by the portfolio.
 
 To open this portfolio in Visual Studio Code
 1. Open this folder in VS Code.
