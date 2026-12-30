@@ -85,6 +85,9 @@ body.drawer-open{overflow:hidden}
 .hero-social{display:flex;align-items:center;gap:10px;margin-top:18px}
 .hero-social .social-link{width:42px;height:42px;border-radius:50%;color:var(--accent);background:var(--soft);border:1px solid var(--line);transition:transform .18s ease,border-color .18s ease}
 .hero-social .social-link:hover{transform:translateY(-2px);border-color:var(--accent)}
+.footer-social{gap:10px}
+.footer-social .social-link{width:42px;height:42px;border-radius:50%;color:var(--accent);background:var(--soft);border:1px solid var(--line);transition:transform .18s ease,border-color .18s ease}
+.footer-social .social-link:hover{transform:translateY(-2px);border-color:var(--accent)}
 
 .skill-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .skill-card{padding:20px;min-width:0;transition:transform .18s ease,border-color .18s ease}
@@ -181,4 +184,34 @@ body.dark .contact #copyEmail{color:#fff}
 
 
 .email-copy-status{color:#fff;font-size:14px;font-weight:600;min-width:84px}
+
+
+/* Contact section */
+.contact-layout{display:grid;grid-template-columns:1fr 1.08fr;gap:20px;align-items:stretch}
+.contact-info,.contact-form{padding:25px}
+.contact-info h3{margin:0}
+.contact-info>.sub{margin:7px 0 20px}
+.contact-detail{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.contact-detail:hover strong{color:var(--accent)}
+.contact-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:13px;background:var(--soft);color:var(--accent)}
+.contact-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.contact-detail small,.contact-detail strong{display:block}
+.contact-detail small{color:var(--muted);font-size:12px;margin-bottom:3px}
+.contact-detail strong{font-size:15px;overflow-wrap:anywhere}
+.contact-form .field{margin-top:0;margin-bottom:15px}
+.contact-form .field input,.contact-form .field textarea{padding:12px 13px;font:inherit;resize:vertical}
+.contact-form .field input:focus,.contact-form .field textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
+.contact-form .btn{display:inline-flex;align-items:center;gap:9px}
+.form-note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:700px){.contact-layout{grid-template-columns:1fr}.contact-info,.contact-form{padding:20px}}
+
+
+/* Keep the contact heading and details together on the left */
+.contact-info>.eyebrow{margin-bottom:8px}
+.contact-info>h2{font-size:clamp(30px,3.4vw,42px);margin:0}
+.contact-info>.sub{margin:10px 0 22px}
+
+.contact-detail{border-top:0}
+.send-plane{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero-name{background:linear-gradient(105deg,#4c1d95 0%,#7c3aed 48%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 

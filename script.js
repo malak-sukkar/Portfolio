@@ -8,11 +8,11 @@ const projects=[
 ];
 const grid=document.getElementById('projectGrid');
 projects.forEach((p,i)=>{let el=document.createElement('article');el.className='project';el.dataset.type=p.type;el.innerHTML='<div class="projectart '+p.style+'" aria-hidden="true">'+(p.image?'<img class="project-preview" src="'+p.image+'" alt="" loading="lazy">':'<div class="mini"><div class="minibar"></div><div class="minibody"><i></i><i></i><i></i></div></div>')+'</div><div class="projectbody"><h3>'+p.title+'</h3><p>'+p.desc.split('. ')[0]+'.</p><div class="tags">'+p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div><div class="project-actions"><button class="btn" data-project="'+i+'">View details</button>'+(p.demo?'<a class="btn primary" href="'+p.demo+'" target="_blank" rel="noopener noreferrer">'+(p.demoLabel||'Live Demo')+'</a>':p.interactive?'<button class="btn primary" data-project="'+i+'">Try calculator</button>':'')+'</div></div>';grid.appendChild(el)});
-const modal=document.getElementById('projectModal'),cm=document.getElementById('contactModal');
+const modal=document.getElementById('projectModal');
 grid.addEventListener('click',e=>{let b=e.target.closest('[data-project]');if(!b)return;let p=projects[+b.dataset.project];document.getElementById('modalTitle').textContent=p.title;document.getElementById('modalDesc').textContent=p.desc;const projectImage=document.getElementById('modalProjectImage');projectImage.hidden=!p.image;if(p.image)projectImage.src=p.image;else projectImage.removeAttribute('src');document.getElementById('modalTags').innerHTML=p.tags.map(t=>'<span class="tag">'+t+'</span>').join('');const demo=document.getElementById('modalDemo');demo.hidden=!p.demo;demo.textContent=p.demoLabel||'Live Demo';if(p.demo)demo.href=p.demo;else demo.removeAttribute('href');modal.showModal()});
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('selected',x===b));document.querySelectorAll('.project').forEach(x=>x.hidden=b.dataset.filter!=='all'&&x.dataset.type!==b.dataset.filter)});
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-[modal,cm].forEach(d=>d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
+[modal].forEach(d=>d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 const themeButton=document.getElementById('theme');
 function updateThemeButton(){
  const dark=document.body.classList.contains('dark');
@@ -51,34 +51,36 @@ drawer.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoun
 window.matchMedia('(min-width:641px)').addEventListener('change',e=>{if(e.matches&&drawer.open)drawer.close()});
 if('IntersectionObserver'in window){let ob=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -55% 0px'});document.querySelectorAll('section').forEach(s=>ob.observe(s))}
 
-document.getElementById('contactForm').onsubmit=async e=>{e.preventDefault();let msg=document.getElementById('sender').value+'\n'+document.getElementById('message').value;try{await navigator.clipboard.writeText(msg);document.getElementById('notice').textContent='Message copied.'}catch{document.getElementById('notice').textContent='Clipboard unavailable. Select and copy your message above.'}};
+const emailJsConfig = {
+ serviceId: 'service_hg9l3i8',
+ templateId: 'template_tkg9j69',
+ publicKey: '4VH2qPB463eEgvI7J'
+};
 
-
-document.getElementById('copyEmail').addEventListener('click', async e => {
- const button=e.currentTarget;
- const email='malaksukkar302@gmail.com';
- try {
-  await navigator.clipboard.writeText(email);
- } catch {
-  const field=document.createElement('textarea');
-  field.value=email; field.style.position='fixed'; field.style.opacity='0';
-  document.body.appendChild(field); field.select(); document.execCommand('copy'); field.remove();
+document.getElementById('contactForm').addEventListener('submit', async event => {
+ event.preventDefault();
+ const form = event.currentTarget;
+ const submitButton = form.querySelector('button[type="submit"]');
+ const status = document.getElementById('formStatus');
+ const { serviceId, templateId, publicKey } = emailJsConfig;
+ if ([serviceId, templateId, publicKey].some(value => value.startsWith('YOUR_EMAILJS_'))) {
+  status.textContent = 'Email delivery needs to be connected to EmailJS before messages can be sent.';
+  return;
  }
-const status=document.getElementById('emailCopyStatus');
- status.textContent='Email copied';
- button.title='Email copied';
- setTimeout(()=>{status.textContent='';button.title='Copy my email address'},2200);
+ if (!window.emailjs) {
+  status.textContent = 'The email service did not load. Please try again in a moment.';
+  return;
+ }
+ submitButton.disabled = true;
+ status.textContent = 'Sending your message…';
+ try {
+  await window.emailjs.sendForm(serviceId, templateId, form, { publicKey });
+  status.textContent = 'Thanks! Your message has been sent.';
+  form.reset();
+ } catch (error) {
+  status.textContent = 'Your message could not be sent. Please try again.';
+  console.error('EmailJS send failed:', error?.text || error);
+ } finally {
+  submitButton.disabled = false;
+ }
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
