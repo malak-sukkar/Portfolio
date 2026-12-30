@@ -72,14 +72,6 @@ h1{font-size:clamp(38px,5.7vw,72px)}.hero-name{display:block}
 @media(max-width:480px){.footer-brand .foot-logo{width:45px;height:34px}.footer-copyright{gap:6px;font-size:12px;line-height:1.4}.footer-social{gap:5px}.social-link{width:32px;height:32px}.social-link svg{width:16px;height:16px}}
 
 
-dialog.mobile-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(340px,86vw);max-width:none;height:100vh;height:100dvh;max-height:none;border-radius:20px 0 0 20px;border:0;border-left:1px solid var(--line);padding:24px;box-shadow:-12px 0 40px #17132c35}
-dialog.mobile-drawer[open]{animation:drawerIn .24s ease-out}
-@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
-.drawer-head h2{font-size:25px;margin:0}.drawer-links{display:grid;gap:8px}
-.drawer-links a{padding:12px 14px;border-radius:12px;font-weight:650;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
-.drawer-links a:hover,.drawer-links a:focus-visible{color:var(--accent);background:var(--soft)}
-body.drawer-open{overflow:hidden}
 
 
 .hero-social{display:flex;align-items:center;gap:10px;margin-top:18px}
@@ -216,10 +208,12 @@ body.dark .contact #copyEmail{color:#fff}
 .hero-name{background:linear-gradient(105deg,#4c1d95 0%,#7c3aed 48%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
 
-/* Mobile Safari layout and touch fixes */
+/* Cross-browser navigation and theme controls */
 .navtools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .iconbtn svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.iconbtn svg[hidden]{display:none}
+.iconbtn .theme-sun,.iconbtn .theme-moon{display:none!important}
+.iconbtn[data-theme-mode="dark"] .theme-moon{display:block!important}
+.iconbtn[data-theme-mode="light"] .theme-sun{display:block!important}
 .contact-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
 .contact-info,.contact-form{min-width:0}
 .contact-form{width:100%}
@@ -229,15 +223,13 @@ body.dark .contact #copyEmail{color:#fff}
 .contact-form .field textarea{min-height:130px}
 @media(max-width:760px){
  .nav{height:62px;gap:10px}
- .navlinks{display:none}
+ .navlinks{display:none;position:absolute;top:62px;left:0;right:0;z-index:6;flex-direction:column;align-items:stretch;gap:0;padding:10px 22px 16px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 14px 24px #17132c18}
+ .navlinks.open{display:flex}
+ .navlinks a{padding:10px 12px}
  .menu{display:grid}
  .navtools{margin-left:auto}
  .contact-layout{grid-template-columns:minmax(0,1fr);gap:14px}
  .contact-info,.contact-form{padding:clamp(16px,5vw,22px)}
  .contact-info{overflow-wrap:anywhere}
  .contact-form .btn{min-height:46px}
-}
-@supports (-webkit-touch-callout:none){
- header{backdrop-filter:none;-webkit-backdrop-filter:none}
- dialog.mobile-drawer{padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 }

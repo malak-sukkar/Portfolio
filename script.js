@@ -16,9 +16,9 @@ document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog')
 const themeButton=document.getElementById('theme');
 function updateThemeButton(){
  const dark=document.body.classList.contains('dark');
- themeButton.querySelector('.theme-sun').hidden = dark;
- themeButton.querySelector('.theme-moon').hidden = !dark;
+ themeButton.dataset.themeMode=dark?'dark':'light';
  themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+ themeButton.setAttribute('aria-pressed',String(dark));
  themeButton.title=dark?'Switch to light mode':'Switch to dark mode';
 }
 updateThemeButton();
@@ -43,13 +43,21 @@ art.addEventListener('pointermove',e=>{
  art.style.setProperty('--tilt-x',(-y*9)+'deg');art.style.setProperty('--tilt-y',(x*12)+'deg');
 });
 art.addEventListener('pointerleave',resetTilt);
-const nav=document.getElementById('nav'),menu=document.getElementById('menu'),drawer=document.getElementById('mobileDrawer');
-menu.onclick=()=>{drawer.showModal();document.body.classList.add('drawer-open');menu.setAttribute('aria-expanded','true')};
-document.getElementById('closeDrawer').onclick=()=>drawer.close();
-drawer.addEventListener('close',()=>{document.body.classList.remove('drawer-open');menu.setAttribute('aria-expanded','false')});
-drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>drawer.close()));
-drawer.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close()}});
-window.matchMedia('(min-width:641px)').addEventListener('change',e=>{if(e.matches&&drawer.open)drawer.close()});
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+function closeNavigation(){
+ nav.classList.remove('open');
+ menu.setAttribute('aria-expanded','false');
+ menu.setAttribute('aria-label','Open navigation');
+}
+menu.addEventListener('click',()=>{
+ const isOpen=menu.getAttribute('aria-expanded')==='true';
+ nav.classList.toggle('open',!isOpen);
+ menu.setAttribute('aria-expanded',String(!isOpen));
+ menu.setAttribute('aria-label',isOpen?'Open navigation':'Close navigation');
+});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeNavigation));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNavigation()});
+window.addEventListener('resize',()=>{if(window.innerWidth>760)closeNavigation()});
 if('IntersectionObserver'in window){let ob=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -55% 0px'});document.querySelectorAll('section').forEach(s=>ob.observe(s))}
 
 const emailJsConfig = {
