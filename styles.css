@@ -1,5 +1,5 @@
 :root{--bg:#f7f7fb;--surface:#fff;--ink:#202039;--muted:#62647a;--line:#e2e1ed;--accent:#6245d9;--soft:#eeebff;--shadow:0 16px 45px #25204512}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+*{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
 body.dark{--bg:#151426;--surface:#212039;--ink:#f4f1ff;--muted:#bcbad0;--line:#373551;--accent:#b2a2ff;--soft:#30274e;--shadow:0 16px 45px #0003}
 a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #937cff;outline-offset:4px}
 .wrap{max-width:1160px;margin:auto;padding:0 32px}header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.05em;font-size:17px}.mark{width:38px;height:38px;background:#6245d9;color:white;border-radius:12px;display:grid;place-items:center;font-size:17px;letter-spacing:-.08em}.navlinks{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600;color:var(--muted)}.navlinks a:hover,.navlinks a.active{color:var(--accent)}.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:40px;height:40px;border-radius:12px;font-size:20px;display:grid;place-items:center}.menu{display:none}
@@ -123,6 +123,10 @@ body.drawer-open{overflow:hidden}
 .modal-project-image[hidden]{display:none}
 .modaltext{white-space:pre-line;line-height:1.65}
 dialog{max-height:85vh;overflow-y:auto}
+.project-demo,.demo-link{position:relative}
+.project-demo::after,.demo-link::after{content:attr(data-tooltip);position:absolute;left:calc(100% + 8px);right:auto;top:auto;bottom:0;transform:none;padding:5px 9px;border-radius:7px;background:#211b35;color:#fff;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;z-index:10;transition:opacity .12s ease,visibility .12s ease}
+body.dark .project-demo::after,body.dark .demo-link::after{background:#f7f5ff;color:#251d38}
+.project-demo:hover::after,.project-demo:focus-visible::after,.demo-link:hover::after,.demo-link:focus-visible::after{opacity:1;visibility:visible}
 
 
 /* Glass-style surface treatment */
